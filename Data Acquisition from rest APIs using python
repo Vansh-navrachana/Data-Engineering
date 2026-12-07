@@ -1,0 +1,56 @@
+Step-1 Import Library
+import requests
+import pandas as pd
+print("Libraries ready")
+
+Step-2 Connect to the aPI and get data
+url = "https://jsonplaceholder.typicode.com/users"
+response = requests.get(url)
+print("Status Code:", response.status_code)
+data = response.json()
+
+print("\nFirst record from API:")
+print(data[0])
+
+Step-3 Convert JSON into a table
+
+
+[ ]
+df = pd.json_normalize(data)
+df.head()
+
+
+Step-4 Save as a local CSV file
+
+
+[ ]
+df.to_csv("users_data.csv",index=False)
+print("File saved successfully")
+print("Total rewards:",len(df))
+print("Total Columns:",len(df.columns))
+
+
+Step-5 Download the csv
+
+
+[ ]
+from google.colab import filesfiles.download("users_data.csv")
+
+
+Step-6 Integration of multiple external sources
+
+
+[ ]
+posts_url = "https://jsonplaceholder.typicode.com/posts?userId=1"posts_response = requests.get(posts_url)print("Status Code:",posts_response.status_code)posts_data = posts_response.json()posts_df = pd.json_normalize(posts_data)print("Total posts by user 1:",len(posts_df))posts_df.head()
+
+
+Step-7 Measure API response time
+
+
+[ ]
+import timestart = time.time()response = requests.get(url)end = time.time()print("Response time:", end-start, "seconds")
+
+
+
+
+
